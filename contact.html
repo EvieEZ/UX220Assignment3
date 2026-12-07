@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Contact Evelyn Kulas about UX design and collaboration.">
+        <title>Contact | Evelyn Kulas</title>
+        <script src="tailwind.config.js"></script>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+
+    <body>
+        <div class="site-shell">
+            <aside class="profile">
+                <img class="avatar" src="assets/avatar.webp" alt="Illustrated avatar">
+                <h1>Evelyn Kulas</h1>
+                <p>I’m a UX Design student currently studying at Wilfrid Laurier University. Passionate about design and human connection, I strive to create solutions that change the world for the better.</p>
+            </aside>
+
+            <main class="main">
+                <nav class="nav" aria-label="Main navigation">
+                    <a href="index.html">Home</a>
+                    <a href="work.html">My Work</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html" aria-current="page">Contact</a>
+                </nav>
+
+                <div class="content">
+                    <header class="section">
+                        <p class="eyebrow">Let’s connect</p>
+                        <h2>Get in touch</h2>
+                        <p class="lead">Interested in working together, want to discuss a project, or need a designer? Feel free to reach out. Responses typically take 1–3 business days.</p>
+                    </header>
+
+                    <section class="contact-layout">
+                        <img src="assets/flower.webp" alt="Pink wildflower in a green garden">
+                        <div>
+                            <form id="contact-form">
+                                <label>
+                                    Email
+                                    <input type="email" id="email" placeholder="Your email" required>
+                                </label>
+                                <label>
+                                    Name
+                                    <input type="text" id="name" placeholder="Your name" required>
+                                </label>
+                                <label>
+                                    Message
+                                    <textarea id="message" placeholder="Write your message here..." required></textarea>
+                                </label>
+                                <button type="submit">Send email</button>
+                            </form>
+
+                            <p id="form-note" class="eyebrow" role="status" aria-live="polite"></p>
+                            <p class="eyebrow">Or email me directly</p>
+                            <a class="text-link" href="mailto:evelyn.p.kulas@gmail.com">evelyn.p.kulas@gmail.com</a>
+                        </div>
+                    </section>
+                </div>
+
+                <footer class="site-footer">
+                    <span>© 2026 Evelyn Kulas</span>
+                    <nav aria-label="Footer navigation">
+                        <a href="index.html">Home</a>
+                        <a href="work.html">My Work</a>
+                        <a href="about.html">About</a>
+                        <a href="contact.html">Contact</a>
+                    </nav>
+                </footer>
+            </main>
+        </div>
+
+        <script>
+            document.getElementById('contact-form').addEventListener('submit', function (event) {
+                event.preventDefault();
+
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+                const subject = encodeURIComponent('Portfolio message from ' + name);
+                const body = encodeURIComponent(message + '\n\nFrom: ' + name + ' (' + email + ')');
+
+                window.location.href = 'mailto:evelyn.p.kulas@gmail.com?subject=' + subject + '&body=' + body;
+                document.getElementById('form-note').textContent =
+                    'Your email app should open with your message ready to send.';
+            });
+        </script>
+    </body>
+</html>
